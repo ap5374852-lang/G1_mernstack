@@ -1,0 +1,446 @@
+/* ========================================= CINEMATIC LOADER WITH CURVED REVEAL - OPTIMIZED (NO BLUR) ========================================= */
+@import url("https://fonts.googleapis.com/css2?family=Lilita+One&family=Oswald:wght@200;300;400;500;600;700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --roboto-font: "Roboto", sans-serif;
+  --lilita-font: "Lilita One", cursive;
+  --oswald-font: "Oswald", sans-serif;
+  /* Cinematic Easing */
+  --ease-cinematic: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ========================================= LOADER WRAPPER ========================================= */
+.loader-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  overflow: hidden;
+}
+
+/* ========================================= CURVED SVG CURTAIN - FASTER RISE ========================================= */
+.loader-svg {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: calc(100% + 300px);
+  fill: #B2EBF2;
+  z-index: 98;
+  animation: cinematicRise 1.6s var(--ease-cinematic) forwards;
+  animation-delay: 1.2s;
+  filter: drop-shadow(0 -20px 60px rgba(0, 188, 212, 0.3));
+  transform-origin: bottom center;
+}
+
+@keyframes cinematicRise {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-100%) scale(1.02);
+  }
+}
+
+/* ========================================= TEXT ANIMATION - MOVES UP WITH CURTAIN ========================================= */
+.loader-text-css {
+  position: relative;
+  z-index: 10000;
+  color: #006872;
+  font-size: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  /* Matches curtain timing: starts at 1.2s, duration 1.6s */
+  animation: textFloatExit 0.90s var(--ease-cinematic) forwards 1.6s;
+  filter: drop-shadow(0 4px 12px rgba(0, 104, 114, 0.2));
+}
+
+.loader-text-css span {
+  font-family: var(--roboto-font);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.2s var(--ease-smooth);
+}
+
+.loader-text-css span.final-word {
+  font-family: var(--oswald-font);
+  font-weight: 700;
+  display: inline-block;
+  animation: cinematicReveal 1s var(--ease-reveal) forwards;
+}
+
+@keyframes cinematicReveal {
+  0% {
+    opacity: 0;
+    letter-spacing: 20px;
+    transform: scale(0.9) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 5px;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Text moves UP with curtain - NO scaling, NO backward movement */
+@keyframes textFloatExit {
+  0% {
+    opacity: 1;
+    transform: translateY(0); /* Start position - NO SCALE */
+  }
+  100% {
+    opacity: 0; /* Fully transparent */
+    transform: translateY(-500px); /* Moved to top */
+  }
+}
+
+
+/* ========================================= PULSING DOT ========================================= */
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: #d3f6fa;
+  border-radius: 50%;
+  animation: dotPulse 1.2s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(211, 246, 250, 0.6);
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.7;
+  }
+}
+
+/* ========================================= LANDING PAGE REVEAL - SYNCED & FASTER ========================================= */
+.landing-reveal {
+  animation: pageRevealSync 1.4s var(--ease-cinematic) forwards;
+  animation-delay: 1.2s;
+  opacity: 0;
+  transform: translateY(50px) scale(0.97);
+}
+
+@keyframes pageRevealSync {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Background Elements - Faster Rising */
+.bg-shape,
+.bg-glass-float,
+.bg-shape-top {
+  animation: bgRevealSync 1.4s var(--ease-cinematic) forwards;
+  animation-delay: 1.2s;
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+@keyframes bgRevealSync {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navbar - Faster Reveal */
+.navbar {
+  animation: navbarRevealSync 1.2s var(--ease-cinematic) forwards;
+  animation-delay: 1.3s;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+@keyframes navbarRevealSync {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero Section - Faster Rising */
+.hero-section {
+  animation: heroRevealSync 1.4s var(--ease-cinematic) forwards;
+  animation-delay: 1.5s;
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+@keyframes heroRevealSync {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero Content Elements - Faster Staggered Rise */
+.hero-content .badge {
+  animation: elementRiseSync 1.2s var(--ease-reveal) forwards;
+  animation-delay: 1.7s;
+  opacity: 0;
+  transform: translateY(35px);
+}
+
+.hero-content .hero-main-title {
+  animation: elementRiseSync 1.2s var(--ease-reveal) forwards;
+  animation-delay: 1.8s;
+  opacity: 0;
+  transform: translateY(35px);
+}
+
+.hero-content .hero-subtext {
+  animation: elementRiseSync 1.2s var(--ease-reveal) forwards;
+  animation-delay: 1.9s;
+  opacity: 0;
+  transform: translateY(35px);
+}
+
+.hero-content .hero-cta {
+  animation: elementRiseSync 1.2s var(--ease-reveal) forwards;
+  animation-delay: 2s;
+  opacity: 0;
+  transform: translateY(35px);
+}
+
+.hero-content .hero-stats {
+  animation: elementRiseSync 1.2s var(--ease-reveal) forwards;
+  animation-delay: 2.1s;
+  opacity: 0;
+  transform: translateY(35px);
+}
+
+/* Hero Visual - Faster Image Rising */
+.hero-visual {
+  animation: imageRiseSync 1.4s var(--ease-cinematic) forwards;
+  animation-delay: 1.8s;
+  opacity: 0;
+  transform: translateY(50px) scale(0.96);
+}
+
+@keyframes imageRiseSync {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes elementRiseSync {
+  0% {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Methodology Section - Faster Group Rise */
+.methodology-section {
+  animation: sectionRiseSync 1.3s var(--ease-cinematic) forwards;
+  animation-delay: 2.2s;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+@keyframes sectionRiseSync {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* M-Cards - Faster Staggered Rise */
+.m-card {
+  animation: cardRiseSync 1.1s var(--ease-reveal) forwards;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.m-card:nth-child(1) {
+  animation-delay: 2.4s;
+}
+
+.m-card:nth-child(2) {
+  animation-delay: 2.5s;
+}
+
+.m-card:nth-child(3) {
+  animation-delay: 2.6s;
+}
+
+.m-card:nth-child(4) {
+  animation-delay: 2.7s;
+}
+
+.m-card:nth-child(5) {
+  animation-delay: 2.8s;
+}
+
+@keyframes cardRiseSync {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Programs Section - Faster */
+.programs-section {
+  animation: sectionRiseSync 1.3s var(--ease-cinematic) forwards;
+  animation-delay: 2.7s;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+/* Program Cards - Faster Staggered */
+.p-card {
+  animation: cardRiseSync 1.1s var(--ease-reveal) forwards;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.p-card:nth-child(1) {
+  animation-delay: 2.9s;
+}
+
+.p-card:nth-child(2) {
+  animation-delay: 3s;
+}
+
+.p-card:nth-child(3) {
+  animation-delay: 3.1s;
+}
+
+.p-card:nth-child(4) {
+  animation-delay: 3.2s;
+}
+
+/* Partners Banner - Faster */
+.partners-banner {
+  animation: sectionRiseSync 1.3s var(--ease-cinematic) forwards;
+  animation-delay: 3.1s;
+  opacity: 0;
+  transform: translateY(45px);
+}
+
+/* Footer - Faster */
+.footer-action {
+  animation: sectionRiseSync 1.3s var(--ease-cinematic) forwards;
+  animation-delay: 3.3s;
+  opacity: 0;
+  transform: translateY(45px);
+}
+
+/* ========================================= FADE TRANSITIONS ========================================= */
+.fade-enter {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+}
+
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 500ms var(--ease-cinematic), transform 600ms var(--ease-cinematic);
+}
+
+.fade-exit {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.fade-exit-active {
+  opacity: 0;
+  transform: translateY(-20px) scale(0.98);
+  transition: opacity 400ms var(--ease-cinematic), transform 500ms var(--ease-cinematic);
+}
+
+/* ========================================= MOBILE OPTIMIZATIONS ========================================= */
+@media (max-width: 768px) {
+  .loader-text-css {
+    font-size: 2rem;
+    gap: 10px;
+  }
+  /* Faster animations on mobile */
+  .landing-reveal,
+  .hero-section,
+  .methodology-section,
+  .programs-section {
+    animation-duration: 1s;
+  }
+  .m-card,
+  .p-card {
+    animation-duration: 0.9s;
+  }
+}
+
+/* ========================================= PERFORMANCE OPTIMIZATIONS ========================================= */
+.loader-wrapper,
+.landing-reveal,
+.hero-section,
+.methodology-section,
+.programs-section,
+.m-card,
+.p-card {
+  will-change: transform, opacity;
+}
+
+/* Remove will-change after animations complete */
+@keyframes removeWillChange {
+  to {
+    will-change: auto;
+  }
+}
+
+.landing-reveal {
+  animation: pageRevealSync 1.4s var(--ease-cinematic) forwards, removeWillChange 0s 3s forwards;
+}
